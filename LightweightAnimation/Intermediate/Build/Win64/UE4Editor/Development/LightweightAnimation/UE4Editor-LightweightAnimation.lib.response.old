@@ -1,0 +1,13 @@
+/NOLOGO
+/errorReport:prompt
+/MACHINE:x64
+/SUBSYSTEM:WINDOWS
+/DEF
+/NAME:"UE4Editor-LightweightAnimation.dll"
+/IGNORE:4221
+/NODEFAULTLIB
+"C:\Users\octav\Documents\Low-Poly-FPS-Pack-UE4\LPFPS\Intermediate\Build\Win64\LPFPSEditor\Development\Engine\SharedPCH.Engine.ShadowErrors.h.obj"
+"C:\Users\octav\Documents\Low-Poly-FPS-Pack-UE4\LPFPS\Plugins\LightweightAnimation\Intermediate\Build\Win64\UE4Editor\Development\LightweightAnimation\LightweightAnimation.cpp.obj"
+"C:\Users\octav\Documents\Low-Poly-FPS-Pack-UE4\LPFPS\Plugins\LightweightAnimation\Intermediate\Build\Win64\UE4Editor\Development\LightweightAnimation\Default.rc2.res"
+/OUT:"C:\Users\octav\Documents\Low-Poly-FPS-Pack-UE4\LPFPS\Plugins\LightweightAnimation\Intermediate\Build\Win64\UE4Editor\Development\LightweightAnimation\UE4Editor-LightweightAnimation.lib"
+/INCLUDE:IMPLEMENT_MODULE_LightweightAnimation

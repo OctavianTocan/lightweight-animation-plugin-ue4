@@ -1,0 +1,2 @@
+C:\Users\octav\Documents\Low-Poly-FPS-Pack-UE4\LPFPS\Plugins\LightweightAnimation\Intermediate\Build\Win64\UE4Editor\Development\LightweightAnimation\Definitions.LightweightAnimation.h
+C:\Users\octav\Documents\Low-Poly-FPS-Pack-UE4\LPFPS\Plugins\LightweightAnimation\Source\LightweightAnimation\Public\LightweightAnimation.h

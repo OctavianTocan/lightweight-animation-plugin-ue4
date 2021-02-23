@@ -1,0 +1,16 @@
+{
+	"RemapUnityFiles": 
+	{
+		"Module.LightweightAnimation.cpp.obj": [
+			"Convertor.cpp.obj",
+			"SConverterWindow.cpp.obj",
+			"SFolderSelector.cpp.obj",
+			"LightweightAnimation.cpp.obj",
+			"LightweightAnimationStyle.cpp.obj"
+		],
+		"Module.LightweightAnimation.gen.cpp.obj": [
+			"Convertor.gen.cpp.obj",
+			"LightweightAnimation.init.gen.cpp.obj"
+		]
+	}
+}
