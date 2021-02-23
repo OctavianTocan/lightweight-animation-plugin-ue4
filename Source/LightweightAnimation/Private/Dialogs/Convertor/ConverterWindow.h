@@ -10,7 +10,7 @@ private:
 	UConvertor* Convertor = nullptr;
 	TSharedPtr<IDetailsView> DetailView;
 
-	EAppReturnType::Type UserResponse;
+	EAppReturnType::Type UserResponse = EAppReturnType::Cancel;
 
 	FReply OnButtonClick(const EAppReturnType::Type ReturnType);
 	

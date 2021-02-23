@@ -1,12 +1,13 @@
 ﻿// Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "SConverterWindow.h"
+#include "ConverterWindow.h"
+
 #include "ContentBrowserModule.h"
 #include "Convertor.h"
 #include "FileHelpers.h"
 #include "IContentBrowserSingleton.h"
-#include "Dialogs/SFolderSelector.h"
+#include "Dialogs/FolderSelector.h"
 #include "Widgets/Layout/SSeparator.h"
 #include "Widgets/Layout/SUniformGridPanel.h"
 
