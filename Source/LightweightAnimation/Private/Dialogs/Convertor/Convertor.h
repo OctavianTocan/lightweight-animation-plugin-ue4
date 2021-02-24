@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 
 #include "Curves/CurveVector.h"
+#include "Engine/UserDefinedEnum.h"
 #include "UObject/Object.h"
 #include "Convertor.generated.h"
 
@@ -66,7 +67,7 @@ private:
 public:
 	/** Determines the bone to grab animation data from. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Source")
-	TEnumAsByte<ECurveSource> SourceBone = Weapon;
+	int BoneIndex;
 
 	/** Type of animation scale to output. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Output")

@@ -41,8 +41,8 @@ void FLightweightAnimationModule::StartupModule()
 		static void AssetExtenderFunc(FMenuBuilder& MenuBuilder, const TArray<FAssetData> SelectedAssets)
 		{
 			//Loop Through The Selected Assets.
-			bool bDisplayMenu = false;
-			TArray<UAnimSequence*> SelectedAnimationAssets;
+			TArray<UAnimSequence*> Sequences;
+			TArray<UCurveBase*> Curves;
 			for (int i = 0; i < SelectedAssets.Num(); i++)
 			{
 				//Get Asset.
@@ -56,43 +56,60 @@ void FLightweightAnimationModule::StartupModule()
 				if(Asset.PackageFlags & PKG_FilterEditorOnly)
 					continue;
 
-				//If An Animation Sequence, Display Menu.
-				if(Asset.GetClass()->IsChildOf(UAnimSequence::StaticClass()))
-				{
-					//Display Menu.
-					bDisplayMenu = true;
+				//Display correct options based on the class selected.
+				UClass* Class = Asset.GetClass();
+				if(Class->IsChildOf(UCurveBase::StaticClass()))
+					Curves.Add(Cast<UCurveBase>(Asset.GetAsset()));
+				else if(Class->IsChildOf(UAnimSequence::StaticClass()))
+					Sequences.Add(Cast<UAnimSequence>(Asset.GetAsset()));
+			}
 
-					//Add Animation.
-					UAnimSequence* Sequence = Cast<UAnimSequence>(Asset.GetAsset());
-					SelectedAnimationAssets.Add(Sequence);
+			//Create Menu Section.
+			MenuBuilder.BeginSection("AnimationAddonContentBrowserContext", LOCTEXT("Animation.Section.Title", "Animation"));
+			{
+				//Curve actions.
+				if(Curves.Num() > 0)
+				{
+					//Reset.
+					MenuBuilder.AddMenuEntry
+                    (
+                        LOCTEXT("Animation.Entry.Reset.Title", "Reset"),
+                        LOCTEXT("Animation.Entry.Reset.Tooltip", "Resets the values of the selected curve assets."),
+                        FSlateIcon(FEditorStyle::GetStyleSetName(), "ClassIcon.CurveBase"),
+                        FUIAction(FExecuteAction::CreateLambda([Curves]()
+                        {
+                        	//Reset curves.
+                    		for (int i = 0; i < Curves.Num(); i++)
+                    			Curves[i]->ResetCurve();
+                        })),
+                        NAME_None,
+                        EUserInterfaceActionType::Button);
+				}
+
+				//UAnimationSequence actions.
+				if(Sequences.Num() > 0)
+				{
+					//Create curves entry.
+					MenuBuilder.AddMenuEntry
+                    (
+                        LOCTEXT("Animation.Entry.Curves.Title", "Create Curves"),
+                        LOCTEXT("Animation.Entry.Curves.Tooltip", "Create UVectorCurve assets from these assets."),
+                        FSlateIcon(FEditorStyle::GetStyleSetName(), "ClassIcon.CurveBase"),
+                        FUIAction(FExecuteAction::CreateLambda([Sequences]()
+                        {
+                            //Create new window.
+                            const TSharedPtr<SConverterWindow> ConverterWindow =
+                                SNew(SConverterWindow).SelectedAssets(Sequences);
+
+                            //Show it.
+                            ConverterWindow->ShowModal();
+                        })),
+                        NAME_None,
+                        EUserInterfaceActionType::Button);
 				}
 			}
 
-			//Ignore Display If We Don't Have Adequate Assets.
-			if(!bDisplayMenu)
-				return;
-
-			//Craete Menu Section.
-			MenuBuilder.BeginSection("AnimationAddonContentBrowserContext", LOCTEXT("Section Title", "Lightweight Animation"));
-			{
-				// Add Menu Entry.
-				MenuBuilder.AddMenuEntry
-                (
-                    LOCTEXT("Menu Entry Title", "Create Curves"),
-                    LOCTEXT("Menu Entry Tooltip", "Create UVectorCurve assets from these assets."),
-                    FSlateIcon(FEditorStyle::GetStyleSetName(), "ClassIcon.CurveBase"),
-                    FUIAction(FExecuteAction::CreateLambda([SelectedAnimationAssets]()
-                    {
-                    	//Create new window.
-						const TSharedPtr<SConverterWindow> ConverterWindow =
-							SNew(SConverterWindow).SelectedAssets(SelectedAnimationAssets);
-
-                    	//Show it.
-                    	ConverterWindow->ShowModal();
-                    })),
-                    NAME_None,
-                    EUserInterfaceActionType::Button);
-			}
+			//End.
 			MenuBuilder.EndSection();
 		}
 	};

@@ -66,7 +66,7 @@ void SConverterWindow::Construct(const FArguments& InArgs)
     //Get property editor.
     FPropertyEditorModule& PropertyEditor = FModuleManager::LoadModuleChecked<FPropertyEditorModule>("PropertyEditor");
 	
-    // Configure the Details View
+    //Configure the Details View.
     FDetailsViewArgs DetailsViewArgs;
     DetailsViewArgs.bUpdatesFromSelection = false;
     DetailsViewArgs.bLockable = false;
