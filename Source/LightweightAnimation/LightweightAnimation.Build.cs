@@ -43,7 +43,8 @@ public class LightweightAnimation : ModuleRules
 				"Slate",
 				"SlateCore",
 				"EditorStyle",
-				"EditorWidgets"
+				"EditorWidgets",
+				"PropertyEditor"
 				// ... add private dependencies that you statically link with here ...	
 			}
 			);

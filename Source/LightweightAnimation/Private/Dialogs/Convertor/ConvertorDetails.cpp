@@ -3,6 +3,7 @@
 #include "DetailCategoryBuilder.h"
 #include "DetailLayoutBuilder.h"
 #include "DetailWidgetRow.h"
+#include "PropertyCustomizationHelpers.h"
 
 TSharedRef<IDetailCustomization> FConvertorDetails::MakeInstance()
 {
@@ -11,43 +12,36 @@ TSharedRef<IDetailCustomization> FConvertorDetails::MakeInstance()
 
 void FConvertorDetails::CustomizeDetails(IDetailLayoutBuilder& DetailLayout)
 {
-	// //Get the source category.
-	// IDetailCategoryBuilder& SourceCategory = DetailLayout.EditCategory("Source", FText::GetEmpty());
- //
-	// //Set Source Bone value.
-	// // DetailLayout.GetProperty("Source")->SetValue()
-	//
-	// //Build custom source bone property.
-	// SourceCategory.AddCustomRow(FText::FromString("Bone"))
-	// .CopyAction(FUIAction())
- //    .NameContent()
- //    [
- //        SNew(STextBlock)
- //        .Text(NSLOCTEXT("SSS", "SSSTT", "Source Bone (EDITOR)"))
- //        .Font(IDetailLayoutBuilder::GetDetailFont())
- //    ]
- //    .ValueContent()
-	// .VAlign(VAlign_Center)
- //    [
-	// 	SNew(SComboButton)
-	// 	.ContentPadding(FMargin(4.0, 2.0))
-	// 	.OnGetMenuContent_Lambda([]
-	// 	{
-	// 		FMenuBuilder MenuBuilder(true, nullptr);
-	// 		
-	// 		MenuBuilder.AddMenuEntry(
-	// 			FText::FromString("Heyy"),
- //                FText::FromString("Hey"),
- //                FSlateIcon(),
- //                FUIAction());
- //  
-	// 		return MenuBuilder.MakeWidget();
-	// 	})
-	// 	.ButtonContent()
- //        [
- //                SNew(STextBlock)
-	// 			.Text(NSLOCTEXT("SSS", "SSST", "Weapon"))
-	// 			.Font(IDetailLayoutBuilder::GetDetailFont())
- //        ]
- //    ];
+	//Get the index handle, and make sure to hide the default display of the property.
+	TSharedRef<IPropertyHandle> IndexPropertyHandle = DetailLayout.GetProperty("Index");
+	IndexPropertyHandle->MarkHiddenByCustomization();
+
+	//Generate combo strings.
+	const FOnGetPropertyComboBoxStrings ComboBoxStrings = FOnGetPropertyComboBoxStrings::CreateStatic(
+		&FConvertorDetails::GenerateIndexComboBoxStrings);
+	
+	DetailLayout.AddPropertyToCategory(IndexPropertyHandle).CustomWidget(false)
+	.NameContent()
+	[
+		IndexPropertyHandle.Get().CreatePropertyNameWidget()
+	]
+	.ValueContent()
+	[
+		PropertyCustomizationHelpers::MakePropertyComboBox(IndexPropertyHandle, ComboBoxStrings)
+	];
+}
+
+void FConvertorDetails::GenerateIndexComboBoxStrings(TArray<TSharedPtr<FString>>& OutComboBoxStrings,
+	TArray<TSharedPtr<SToolTip>>& OutToolTips, TArray<bool>& OutRestrictedItems)
+{
+	//Add all bones in the skeleton to this list.
+	
+	for (int i = 0; i < 61; i++)
+	{
+		FString IndexString = FString::FromInt(i);
+		OutComboBoxStrings.Add(MakeShared<FString>(IndexString));
+
+		//Add TooTip.
+		OutToolTips.Add(SNew(SToolTip).Text(NSLOCTEXT("Convertor.Details", "Convertor.Details.Index", "I'm bone number skooma!")));
+	}
 }

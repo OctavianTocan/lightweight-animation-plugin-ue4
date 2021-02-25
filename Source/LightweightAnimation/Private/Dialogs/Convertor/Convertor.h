@@ -10,15 +10,6 @@
 #include "Convertor.generated.h"
 
 UENUM()
-enum ECurveSource
-{
-	/** Gets animation data from the Weapon bone (currently assigned as 38). */
-	Weapon = 38,
-	/** Gets animation data from the Camera bone (currently assigned as 60). */
-	Camera = 60
-};
-
-UENUM()
 enum EFrameSpacing
 {
 	/*Outputs the animation raw. No changes are made to it.*/
@@ -67,7 +58,7 @@ private:
 public:
 	/** Determines the bone to grab animation data from. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Source")
-	int BoneIndex;
+	int Index;
 
 	/** Type of animation scale to output. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Output")

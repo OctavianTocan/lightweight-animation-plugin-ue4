@@ -27,7 +27,7 @@ TArray<FAssetData> UConvertor::Convert(UAnimSequence* Sequence, const FString Pa
 		return OutputAssetData;
 	
 	//Get track.
-	const FRawAnimSequenceTrack Track = Sequence->GetRawAnimationTrack(BoneIndex);
+	const FRawAnimSequenceTrack Track = Sequence->GetRawAnimationTrack(Index);
 
 	//Location output.
 	if(OutputFiles == Location || OutputFiles == Both)

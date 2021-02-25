@@ -6,9 +6,8 @@
 
 class FLightweightAnimationModule final : public IModuleInterface
 {
-	/** List of registered class that we must unregister when the module shuts down */
+	/** List of registered classes that we must unregister when the module shuts down */
 	TSet<FName> RegisteredClassNames;
-	TSet<FName> RegisteredPropertyTypes;
 	
 	/**
 	* Registers a custom class

@@ -2,7 +2,6 @@
 
 #include "LightweightAnimation.h"
 #include "ContentBrowserModule.h"
-#include "Editor.h"
 #include "LightweightAnimationStyle.h"
 #include "Dialogs/Convertor/ConvertorDetails.h"
 #include "Dialogs/Convertor/ConverterWindow.h"
@@ -16,10 +15,10 @@ void FLightweightAnimationModule::StartupModule()
 	RegisterCustomClassLayout("Convertor", FOnGetDetailCustomizationInstance::CreateStatic(&FConvertorDetails::MakeInstance));
 	PropertyModule.NotifyCustomizationModuleChanged();
 	
-	//Initialize Style.
+	//Initialize style.
 	FLightweightAnimationStyle::Initialize();
 	
-	//Reload Textures.
+	//Reload textures.
 	if (FSlateApplication::IsInitialized())
 		FSlateApplication::Get().GetRenderer()->ReloadTextureResources();
 	
@@ -128,20 +127,19 @@ void FLightweightAnimationModule::ShutdownModule()
 	if (FModuleManager::Get().IsModuleLoaded("PropertyEditor"))
 	{
 		FPropertyEditorModule& PropertyModule = FModuleManager::GetModuleChecked<FPropertyEditorModule>("PropertyEditor");
-
-		// Unregister all classes customized by name
-		for (auto It = RegisteredClassNames.CreateConstIterator(); It; ++It)
+		
+		// Unregister all classes customized by name.
+		for(auto Name : RegisteredClassNames)
 		{
-			if (It->IsValid())
-				PropertyModule.UnregisterCustomClassLayout(*It);
+			if(Name.IsValid())
+				PropertyModule.UnregisterCustomClassLayout(Name);
 		}
-
-		// Unregister all structures
-		for (auto It = RegisteredPropertyTypes.CreateConstIterator(); It; ++It)
-		{
-			if(It->IsValid())
-				PropertyModule.UnregisterCustomPropertyTypeLayout(*It);
-		}
+		
+		// for (auto It = RegisteredClassNames.CreateConstIterator(); It; ++It)
+		// {
+		// 	if (It->IsValid())
+		// 		PropertyModule.UnregisterCustomClassLayout(*It);
+		// }
 	
 		PropertyModule.NotifyCustomizationModuleChanged();
 	}
