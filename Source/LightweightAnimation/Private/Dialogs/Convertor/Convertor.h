@@ -117,4 +117,7 @@ public:
 
 	/** Converts UAnimSequence to vector curves using the specified settings. */
 	TArray<FAssetData> Convert(UAnimSequence* Sequence, const FString Path) const;
+
+	void AddAdditiveTracks(UAnimSequence* Sequence);
+	void AddAdditiveTracksToAll(TArray<UAnimSequence*> Sequences);
 };

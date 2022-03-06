@@ -36,13 +36,16 @@ FReply SConverterWindow::OnButtonClick(const EAppReturnType::Type ReturnType)
         //Open And Wait For Response.
         if(FolderSelectorDlg->ShowModal() != EAppReturnType::Cancel)
         {
-            //Convert Selected Assets.
+            //Add Additive Tracks.
+            // Convertor->AddAdditiveTracksToAll(SelectedAssets);
+            
+            // //Convert Selected Assets.
             const TArray<FAssetData> OutputAssets = Convertor->Convert(SelectedAssets, FolderSelectorDlg->GetAssetPath());
             
             //Refresh Content Browser Paths.
             FContentBrowserModule& ContentBrowserModule = FModuleManager::LoadModuleChecked<FContentBrowserModule>(TEXT("ContentBrowser"));
-            ContentBrowserModule.Get().SyncBrowserToAssets(OutputAssets);
-
+            // ContentBrowserModule.Get().SyncBrowserToAssets(SelectedAssets);
+            
             //Close Window.
             RequestDestroyWindow();
             

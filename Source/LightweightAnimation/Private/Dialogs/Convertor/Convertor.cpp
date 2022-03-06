@@ -67,6 +67,47 @@ TArray<FAssetData> UConvertor::Convert(UAnimSequence* Sequence, const FString Pa
 	return OutputAssetData;
 }
 
+void UConvertor::AddAdditiveTracks(UAnimSequence* Sequence)
+{
+	FTransform PelvisTransform;
+	PelvisTransform.SetTranslation(FVector(153.889938f, -43.905418f, 0.000046f));
+	Sequence->AddKeyToSequence(0.0f, TEXT("Pelvis"), PelvisTransform);
+
+	FTransform FootTransform;
+	FootTransform.SetTranslation(FVector(0.0f, 0.0f, 160.122498f));
+	Sequence->AddKeyToSequence(0.0f, TEXT("ik_foot_root"), FootTransform);
+
+	FTransform HandTransform;
+	HandTransform.SetTranslation(FVector(0.0f, 0.0f, 160.122498f));
+	Sequence->AddKeyToSequence(0.0f, TEXT("ik_hand_root"), HandTransform);
+
+	if (Sequence)
+	{
+		if (Sequence->DoesNeedRebake() || Sequence->DoesNeedRecompress())
+		{
+			// FScopedTransaction ScopedTransaction(LOCTEXT("BakeAnimation", "Bake Animation"));
+			if (Sequence->DoesNeedRebake())
+			{
+				Sequence->Modify(true);
+				Sequence->BakeTrackCurvesToRawAnimation();
+			}
+
+			if (Sequence->DoesNeedRecompress())
+			{
+				Sequence->Modify(true);
+				Sequence->RequestSyncAnimRecompression(false);
+			}
+		}
+	}
+}
+
+void UConvertor::AddAdditiveTracksToAll(TArray<UAnimSequence*> Sequences)
+{
+	//Add Additive Tracks.
+	for (UAnimSequence* sequence : Sequences)
+		AddAdditiveTracks(sequence);
+}
+
 FString UConvertor::GetOutputName(const FString Name) const
 {
 	FString Output = Name;
