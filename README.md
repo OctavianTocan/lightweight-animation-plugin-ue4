@@ -108,7 +108,7 @@ LightweightAnimation/
 
 ## Technical Details
 
-- **Module Type**: Editor/Runtime hybrid module
+- **Module Type**: Runtime module (with editor functionality)
 - **Target UE4 Version**: 4.24 and later
 - **Content Browser Integration**: Adds context menu actions to UAnimSequence assets
 - **Output Format**: UCurveVector assets (3-channel float curves)
